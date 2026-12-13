@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "sand",
+  "name": "暖沙",
+  "author": "dsh-ui-beautify",
+  "testedHost": "0.3.0-rc.1",
+  "colors": {
+    "accent": "#b45309",
+    "background": "#fbf7f0",
+    "panel": "#ffffff",
+    "input": "#ffffff",
+    "text": "#5b4636",
+    "border": "#e7ddd0"
+  },
+  "components": {
+    "sidebar": {
+      "opacity": 0.9,
+      "blur": 0
+    },
+    "conversation": {
+      "opacity": 0.92,
+      "blur": 0
+    },
+    "composer": {
+      "opacity": 0.96,
+      "blur": 0
+    },
+    "message": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "settings": {
+      "opacity": 0.98,
+      "blur": 0
+    },
+    "menu": {
+      "opacity": 0.92,
+      "blur": 8
+    },
+    "code": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "buttons": {
+      "opacity": 1,
+      "blur": 0
+    }
+  },
+  "background": {
+    "url": "",
+    "fit": "cover",
+    "position": "center",
+    "scrim": 0.2
+  },
+  "tokens": {},
+  "css": ""
+}

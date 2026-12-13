@@ -1,7 +1,7 @@
 {
   "name": "dsh-ui-beautify",
-  "description": "Customize the DeepSeek Harness web UI: theme color presets (main area, sidebar, message bubble, send button and its hover) and a full-page background image. Settings are persisted by the DSH host, mirrored into browser localStorage as a cache, and all changes are reversible and light/dark aware.",
-  "version": "4.2.0",
+  "version": "5.1.1",
+  "description": "DSH Appearance Studio: data-driven themes, six-color tuning, component effects, wallpapers, theme packs and host-persisted appearance for the DeepSeek Harness web UI.",
   "type": "module",
   "main": "lib/index.js",
   "icon": "./icon.svg",
@@ -9,10 +9,16 @@
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./themes/*.json": "./themes/*.json",
+    "./wallpapers/*": "./wallpapers/*",
+    "./schema/*.json": "./schema/*.json"
   },
   "scripts": {
-    "test": "node test/state.test.mjs"
+    "test": "node test/client-smoke.test.mjs && node test/state.test.mjs && node test/asset.test.mjs && node test/host.test.mjs",
+    "test:client": "node test/client-smoke.test.mjs",
+    "test:host": "node test/state.test.mjs && node test/asset.test.mjs && node test/host.test.mjs",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/host/paths.js && node --check lib/host/state-store.js && node --check lib/host/theme-library.js && node --check lib/host/wallpaper-library.js && node --check lib/host/service.js"
   },
   "dsh": {
     "client": {
@@ -23,27 +29,34 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    "dsh": ">=0.2.0-rc.1 <0.4.0-0",
+    "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.1 <0.3.0"
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.0-rc.1 <0.4.0-0"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "0.2.1-rc.1"
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1"
   },
   "keywords": [
     "dsh",
     "deepseek-harness",
     "web-ui",
     "theme",
+    "appearance",
+    "wallpaper",
     "beautify",
     "plugin"
   ],
   "license": "MIT",
   "files": [
     "lib",
+    "themes",
+    "wallpapers",
+    "schema",
     "locale",
-    "test",
+    "docs",
     "icon.svg",
     "README.md",
     "LICENSE",

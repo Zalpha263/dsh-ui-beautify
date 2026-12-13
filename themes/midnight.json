@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "midnight",
+  "name": "午夜",
+  "author": "dsh-ui-beautify",
+  "testedHost": "0.3.0-rc.1",
+  "colors": {
+    "accent": "#818cf8",
+    "background": "#0f172a",
+    "panel": "#1e293b",
+    "input": "#1e293b",
+    "text": "#e2e8f0",
+    "border": "#334155"
+  },
+  "components": {
+    "sidebar": {
+      "opacity": 0.92,
+      "blur": 0
+    },
+    "conversation": {
+      "opacity": 0.94,
+      "blur": 0
+    },
+    "composer": {
+      "opacity": 0.96,
+      "blur": 0
+    },
+    "message": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "settings": {
+      "opacity": 0.98,
+      "blur": 0
+    },
+    "menu": {
+      "opacity": 0.94,
+      "blur": 10
+    },
+    "code": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "buttons": {
+      "opacity": 1,
+      "blur": 0
+    }
+  },
+  "background": {
+    "url": "",
+    "fit": "cover",
+    "position": "center",
+    "scrim": 0.2
+  },
+  "tokens": {},
+  "css": ""
+}

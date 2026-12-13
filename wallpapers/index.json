@@ -1,0 +1,19 @@
+{
+  "wallpapers": [
+    {
+      "file": "aurora.jpg",
+      "name": "极光",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "dunes.jpg",
+      "name": "沙丘",
+      "mime": "image/jpeg"
+    },
+    {
+      "file": "midnight.jpg",
+      "name": "午夜",
+      "mime": "image/jpeg"
+    }
+  ]
+}

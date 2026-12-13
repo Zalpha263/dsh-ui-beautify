@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Zalpha263/dsh-ui-beautify/schema/theme-pack.schema.json",
+  "title": "DSH UI Beautify theme pack",
+  "description": "dsh-ui-beautify v5 theme template. Applying a theme copies colors/components/tokens/css into the appearance state; it does not force a wallpaper. Built-in files live in themes/ and are read-only; user themes are imported into <DSH_HOME>/storages/dsh-ui-beautify/themes/.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "colors",
+    "components"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "description": "Format version. Bumped only for incompatible changes."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+      "description": "Lowercase slug (letters, digits, hyphen, underscore); the file name matches it. The Host exposes built-in themes as builtin:<id> and user themes as user:<id>."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Display name shown in the Appearance settings."
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Theme author. Built-in themes use dsh-ui-beautify."
+    },
+    "testedHost": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "DSH version this theme was verified against, e.g. 0.2.2-rc.1."
+    },
+    "colors": {
+      "type": "object",
+      "description": "Six color roles. An empty string means 'keep the host default' (used by the default theme).",
+      "required": [
+        "accent",
+        "background",
+        "panel",
+        "input",
+        "text",
+        "border"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Links, selection, primary buttons, loading indicators."
+        },
+        "background": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Application base background."
+        },
+        "panel": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Panels, cards, sidebar surfaces."
+        },
+        "input": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Input fields and composer background."
+        },
+        "text": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Primary text color."
+        },
+        "border": {
+          "$ref": "#/$defs/cssColor",
+          "description": "Dividers and outlines."
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "description": "Eight component groups. opacity is the surface opacity, blur is the backdrop blur radius in px.",
+      "required": [
+        "sidebar",
+        "conversation",
+        "composer",
+        "message",
+        "settings",
+        "menu",
+        "code",
+        "buttons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sidebar": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Sidebar (navigation, session list)."
+        },
+        "conversation": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Conversation main area."
+        },
+        "composer": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Bottom composer and its toolbar."
+        },
+        "message": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Message bubbles / cards."
+        },
+        "settings": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Settings panel."
+        },
+        "menu": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Context menus, dropdowns, overlays."
+        },
+        "code": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Code blocks and monospace content."
+        },
+        "buttons": {
+          "$ref": "#/$defs/componentGroup",
+          "description": "Buttons, including primary and secondary."
+        }
+      }
+    },
+    "background": {
+      "type": "object",
+      "description": "Background template carried by the theme. Built-in themes use url: \"\" and never force a wallpaper; applying a theme keeps the current wallpaper. The browser treats this as optional metadata.",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "description": "Optional background URL. Empty string for all built-in themes."
+        },
+        "fit": {
+          "enum": [
+            "cover",
+            "contain"
+          ],
+          "description": "Background sizing mode; unknown values fall back to cover."
+        },
+        "position": {
+          "enum": [
+            "center",
+            "top",
+            "bottom"
+          ],
+          "description": "Background anchor; unknown values fall back to center."
+        },
+        "scrim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Readability scrim strength over the wallpaper (0 = none, 1 = opaque)."
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "description": "Official --dsw-* token overrides. Each token must provide both palette modes as color values; entries that are not valid color pairs are dropped when the theme is applied.",
+      "default": {},
+      "maxProperties": 200,
+      "propertyNames": {
+        "pattern": "^--dsw-[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "light",
+          "dark"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "light": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?:#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)\\([^()]*\\))$",
+            "description": "Color used while the light palette is active."
+          },
+          "dark": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^(?:#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)\\([^()]*\\))$",
+            "description": "Color used while the dark palette is active."
+          }
+        }
+      }
+    },
+    "css": {
+      "type": "string",
+      "maxLength": 65536,
+      "default": "",
+      "description": "Theme-specific CSS, injected while the theme is applied and removed when it is switched away. Must not use @import or external url(). The Host/client truncate anything beyond 64 KiB."
+    }
+  },
+  "$defs": {
+    "componentGroup": {
+      "type": "object",
+      "required": [
+        "opacity",
+        "blur"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Surface opacity (0 = fully transparent, 1 = fully opaque)."
+        },
+        "blur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Backdrop blur radius in px (0 = no blur)."
+        }
+      }
+    },
+    "cssColor": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^(?:#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla)\\([^()]*\\))?$",
+      "description": "A CSS color value (hex, rgb(), hsl()), or an empty string to keep the host default."
+    }
+  }
+}

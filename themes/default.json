@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "default",
+  "name": "默认",
+  "author": "dsh-ui-beautify",
+  "testedHost": "0.3.0-rc.1",
+  "colors": {
+    "accent": "",
+    "background": "",
+    "panel": "",
+    "input": "",
+    "text": "",
+    "border": ""
+  },
+  "components": {
+    "sidebar": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "conversation": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "composer": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "message": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "settings": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "menu": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "code": {
+      "opacity": 1,
+      "blur": 0
+    },
+    "buttons": {
+      "opacity": 1,
+      "blur": 0
+    }
+  },
+  "background": {
+    "url": "",
+    "fit": "cover",
+    "position": "center",
+    "scrim": 0.2
+  },
+  "tokens": {},
+  "css": ""
+}
